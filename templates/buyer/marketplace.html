@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between">
+
+        <h2>
+            🛒 FarmFusion Marketplace
+        </h2>
+
+        <a href="{% url 'cart' %}"
+           class="btn btn-success">
+            Cart
+        </a>
+
+    </div>
+
+
+    <form method="GET"
+          class="row g-2 my-4">
+
+        <div class="col-md-7">
+
+            <input type="text"
+                   name="q"
+                   value="{{ q }}"
+                   class="form-control"
+                   placeholder="Search vegetables, rice, fruits...">
+
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="category"
+                    class="form-select">
+
+                <option value="">
+                    All Categories
+                </option>
+
+                {% for category in categories %}
+
+                <option value="{{ category }}">
+                    {{ category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-success w-100">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <div class="row g-4">
+
+        {% for product in products %}
+
+        <div class="col-md-4">
+
+            <div class="product-card h-100">
+
+                {% if product.image %}
+
+                <img src="{{ product.image }}"
+                     class="product-img">
+
+                {% else %}
+
+                <div class="product-placeholder">
+                    🌱
+                </div>
+
+                {% endif %}
+
+                <div class="p-3">
+
+                    <h5>
+                        {{ product.name }}
+                    </h5>
+
+                    <span class="badge bg-success">
+                        {{ product.category }}
+                    </span>
+
+                    <p class="mt-2">
+                        {{ product.description }}
+                    </p>
+
+                    <p>
+                        Farmer:
+                        <strong>
+                            {{ product.farmer.farmer_name }}
+                        </strong>
+                    </p>
+
+                    <h5>
+                        ₹{{ product.price }}/kg
+                    </h5>
+
+                    <p>
+                        Available:
+                        {{ product.quantity }}
+                    </p>
+
+                    <a href="{% url 'product_details' product.id %}"
+                       class="btn btn-outline-success">
+                        Details
+                    </a>
+
+                    <a href="{% url 'add_to_cart' product.id %}"
+                       class="btn btn-success">
+                        Add to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>
+            No products available.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

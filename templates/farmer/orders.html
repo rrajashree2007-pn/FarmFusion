@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2>📦 Farmer Orders</h2>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered align-middle">
+
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Buyer</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Update</th>
+            </tr>
+
+            {% for order in orders %}
+
+            <tr>
+
+                <td>
+                    #{{ order.id }}
+                </td>
+
+                <td>
+                    {{ order.product.name }}
+                </td>
+
+                <td>
+                    {{ order.buyer.username }}
+                </td>
+
+                <td>
+                    {{ order.quantity }}
+                </td>
+
+                <td>
+                    ₹{{ order.total_price }}
+                </td>
+
+                <td>
+                    {{ order.get_status_display }}
+                </td>
+
+                <td>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="order_id"
+                               value="{{ order.id }}">
+
+                        <select name="status"
+                                class="form-select mb-2">
+
+                            {% for value,label in order.STATUS_CHOICES %}
+
+                            <option value="{{ value }}"
+                                {% if value == order.status %}
+                                selected
+                                {% endif %}>
+
+                                {{ label }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button class="btn btn-success btn-sm">
+                            Update
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="7">
+                    No orders.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

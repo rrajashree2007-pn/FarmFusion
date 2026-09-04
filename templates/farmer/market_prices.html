@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2>
+        📊 Market Prices
+    </h2>
+
+    <p class="text-muted">
+        Current demo market prices.
+    </p>
+
+    <div class="row g-4">
+
+        {% for item in prices %}
+
+        <div class="col-md-3">
+
+            <div class="stat-card">
+
+                <h5>
+                    {{ item.name }}
+                </h5>
+
+                <h2>
+                    ₹{{ item.price }}
+                </h2>
+
+                <p>
+                    per {{ item.unit }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between">
+
+        <h2>
+            My Products
+        </h2>
+
+        <a href="{% url 'add_product' %}"
+           class="btn btn-success">
+            + Add Product
+        </a>
+
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        {% for product in products %}
+
+        <div class="col-md-4">
+
+            <div class="product-card">
+
+                {% if product.image %}
+
+                <img src="{{ product.image }}"
+                     class="product-img">
+
+                {% else %}
+
+                <div class="product-placeholder">
+                    🌾
+                </div>
+
+                {% endif %}
+
+                <div class="p-3">
+
+                    <h5>
+                        {{ product.name }}
+                    </h5>
+
+                    <span class="badge bg-success">
+                        {{ product.category }}
+                    </span>
+
+                    <p class="mt-2">
+                        {{ product.description }}
+                    </p>
+
+                    <h5>
+                        ₹{{ product.price }}/kg
+                    </h5>
+
+                    <p>
+                        Available:
+                        {{ product.quantity }}
+                    </p>
+
+                    <form method="POST"
+                          action="{% url 'delete_product' product.id %}">
+
+                        {% csrf_token %}
+
+                        <button class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>
+            No products added yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

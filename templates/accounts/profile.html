@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile - FarmFusion
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="form-card mx-auto">
+
+        <h2>My Profile</h2>
+
+        <hr>
+
+        <p>
+            <strong>Username:</strong>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            {{ profile.role }}
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Email</label>
+
+            <input type="email"
+                   name="email"
+                   value="{{ user.email }}"
+                   class="form-control mb-3">
+
+            <label>Phone</label>
+
+            <input type="text"
+                   name="phone"
+                   value="{{ profile.phone }}"
+                   class="form-control mb-3">
+
+            <label>Address</label>
+
+            <textarea name="address"
+                      class="form-control mb-3">{{ profile.address }}</textarea>
+
+            <button class="btn btn-success">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

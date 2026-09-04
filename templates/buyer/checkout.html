@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="form-card mx-auto">
+
+        <h2>
+            Checkout
+        </h2>
+
+        <hr>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for product in products %}
+
+            <div class="border rounded p-3 mb-3">
+
+                <h5>
+                    {{ product.name }}
+                </h5>
+
+                <p>
+                    ₹{{ product.price }}/kg
+                </p>
+
+                <label>
+                    Quantity
+                </label>
+
+                <input type="number"
+                       name="qty_{{ product.id }}"
+                       value="1"
+                       min="0.01"
+                       max="{{ product.quantity }}"
+                       step="0.01"
+                       class="form-control">
+
+            </div>
+
+            {% endfor %}
+
+            <h4>
+                Total: ₹{{ total }}
+            </h4>
+
+            <p>
+                Payment Method:
+                <strong>
+                    Cash on Delivery / Mock Payment
+                </strong>
+            </p>
+
+            <button class="btn btn-success w-100">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

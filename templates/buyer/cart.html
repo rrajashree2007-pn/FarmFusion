@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2>
+        🛒 My Cart
+    </h2>
+
+    {% for product in products %}
+
+    <div class="card mb-3">
+
+        <div class="card-body d-flex justify-content-between">
+
+            <div>
+
+                <h5>
+                    {{ product.name }}
+                </h5>
+
+                <p>
+                    ₹{{ product.price }}/kg
+                </p>
+
+            </div>
+
+            <a href="{% url 'remove_from_cart' product.id %}"
+               class="btn btn-outline-danger">
+
+                Remove
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="alert alert-info">
+        Your cart is empty.
+    </div>
+
+    {% endfor %}
+
+
+    {% if products %}
+
+    <a href="{% url 'checkout' %}"
+       class="btn btn-success">
+
+        Proceed to Checkout
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

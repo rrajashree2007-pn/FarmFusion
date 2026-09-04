@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="form-card mx-auto">
+
+        <h2>
+            🌾 Add Product
+        </h2>
+
+        <p class="text-muted">
+            List your agricultural product.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn btn-success w-100">
+                List Product
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
