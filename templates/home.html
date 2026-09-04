@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+FarmFusion - Home
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="badge bg-success mb-3">
+                    🌾 Direct Farm Marketplace
+                </span>
+
+                <h1 class="display-4 fw-bold">
+                    Farmers and Buyers,
+                    <span class="text-success">
+                        Connected Directly
+                    </span>
+                </h1>
+
+                <p class="lead mt-3">
+                    FarmFusion connects farmers and FPOs directly
+                    with consumers and bulk buyers.
+                </p>
+
+                <p>
+                    Get better prices, reduce intermediaries,
+                    access market prices and use AI-based
+                    demand prediction.
+                </p>
+
+                <a href="{% url 'marketplace' %}"
+                   class="btn btn-success btn-lg">
+                    Explore Marketplace
+                </a>
+
+                <a href="{% url 'register' %}"
+                   class="btn btn-outline-success btn-lg ms-2">
+                    Join FarmFusion
+                </a>
+
+            </div>
+
+            <div class="col-lg-5 mt-4">
+
+                <div class="feature-box">
+
+                    <h3>Why FarmFusion?</h3>
+
+                    <p>💰 Better prices for farmers</p>
+
+                    <p>🛒 Direct buying from farmers</p>
+
+                    <p>📦 Logistics support</p>
+
+                    <p>📊 Market price information</p>
+
+                    <p>🤖 AI demand prediction</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
