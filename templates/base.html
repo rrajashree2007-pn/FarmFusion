@@ -1,147 +1,150 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FarmFusion - Direct Farm Marketplace & AI Insights{% endblock %}</title>
 
-    <title>{% block title %}FarmFusion{% endblock %}</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom Modern CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success sticky-top">
     <div class="container">
-
-        <a class="navbar-brand fw-bold"
-           href="{% url 'home' %}">
-            🌱 FarmFusion
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'home' %}">
+            <span>🌱</span> <span>FarmFusion</span>
         </a>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav">
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-
-            <ul class="navbar-nav ms-auto">
-
+            <ul class="navbar-nav ms-auto align-items-lg-center">
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'home' %}">
-                        Home
-                    </a>
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'marketplace' %}">
-                        Marketplace
-                    </a>
+                    <a class="nav-link" href="{% url 'marketplace' %}">Marketplace</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'market_prices' %}">Market Prices</a>
                 </li>
 
                 {% if user.is_authenticated %}
-
                     {% if user.profile.role == "FARMER" %}
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{% url 'farmer_dashboard' %}">
-                            Farmer Dashboard
-                        </a>
-                    </li>
-
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'farmer_dashboard' %}">👨‍🌾 Farmer Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'ai_prediction' %}">🤖 AI Prediction</a>
+                        </li>
                     {% else %}
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{% url 'buyer_dashboard' %}">
-                            Buyer Dashboard
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{% url 'cart' %}">
-                            🛒 Cart
-                        </a>
-                    </li>
-
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'buyer_dashboard' %}">Buyer Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'buyer_orders' %}">My Orders</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="{% url 'cart' %}">
+                                🛒 Cart
+                            </a>
+                        </li>
                     {% endif %}
 
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{% url 'profile' %}">
-                            Profile
+                    <li class="nav-item dropdown ms-lg-2">
+                        <a class="nav-link dropdown-toggle btn btn-sm btn-outline-light text-white px-3 py-1 mt-2 mt-lg-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            👤 {{ user.username }}
                         </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                            <li><a class="dropdown-item" href="{% url 'profile' %}">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">Logout</a></li>
+                        </ul>
                     </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{% url 'logout' %}">
-                            Logout
-                        </a>
-                    </li>
-
                 {% else %}
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           href="{% url 'login' %}">
-                            Login
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-light text-success fw-bold px-3 py-2 rounded-pill shadow-sm" href="{% url 'register' %}">
+                            Join FarmFusion
                         </a>
                     </li>
-
-                    <li class="nav-item">
-                        <a class="btn btn-light text-success ms-2"
-                           href="{% url 'register' %}">
-                            Register
-                        </a>
-                    </li>
-
                 {% endif %}
-
             </ul>
-
         </div>
     </div>
 </nav>
 
+<!-- Flash Messages -->
 {% if messages %}
-
 <div class="container mt-3">
-
     {% for message in messages %}
-
-    <div class="alert alert-info">
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'info' %}info{% elif message.tags == 'warning' %}warning{% else %}success{% endif %} alert-dismissible fade show shadow-sm" role="alert">
         {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-
     {% endfor %}
-
 </div>
-
 {% endif %}
 
+<!-- Main Content Block -->
+<main class="flex-grow-1">
+    {% block content %}
+    {% endblock %}
+</main>
 
-{% block content %}
+<!-- Footer -->
+<footer class="mt-auto">
+    <div class="container">
+        <div class="row g-4 justify-content-between">
+            <div class="col-lg-4">
+                <h5 class="text-white fw-bold d-flex align-items-center gap-2">
+                    <span>🌱</span> FarmFusion
+                </h5>
+                <p class="small text-secondary mt-2">
+                    Empowering Indian farmers through direct consumer linkages, AI demand forecasts, fair price discovery, and transparent cold-chain logistics.
+                </p>
+            </div>
+            <div class="col-lg-2 col-6">
+                <h6 class="text-white fw-bold mb-3">Platform</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="{% url 'marketplace' %}">Marketplace</a></li>
+                    <li class="mb-2"><a href="{% url 'market_prices' %}">Market Benchmarks</a></li>
+                    <li class="mb-2"><a href="{% url 'register' %}">Become a Seller</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-6">
+                <h6 class="text-white fw-bold mb-3">AI & Analytics</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="{% url 'ai_prediction' %}">Demand Prediction</a></li>
+                    <li class="mb-2"><a href="{% url 'home' %}">Price Stabilization</a></li>
+                    <li class="mb-2"><a href="{% url 'home' %}">Zero Intermediary Model</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h6 class="text-white fw-bold mb-3">Direct Support</h6>
+                <p class="small text-secondary mb-1">Toll-Free Kisan Helpline: 1800-FARM-FUSION</p>
+                <p class="small text-secondary mb-0">Email: support@farmfusion.ag</p>
+            </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-4">
+        <div class="text-center small text-secondary">
+            &copy; 2026 FarmFusion Technologies. All rights reserved. Direct Farm-to-Consumer Revolution.
+        </div>
+    </div>
+</footer>
 
-{% endblock %}
-
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
-
+<!-- Bootstrap 5 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

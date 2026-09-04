@@ -1,77 +1,132 @@
 {% extends "base.html" %}
 
 {% block title %}
-FarmFusion - Home
+FarmFusion - Direct Farm-to-Consumer Marketplace
 {% endblock %}
 
 {% block content %}
 
+<!-- Hero Section -->
 <section class="hero-section">
-
     <div class="container">
-
-        <div class="row align-items-center">
-
+        <div class="row align-items-center g-5">
             <div class="col-lg-7">
-
-                <span class="badge bg-success mb-3">
-                    🌾 Direct Farm Marketplace
+                <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2 rounded-pill mb-3 fw-semibold">
+                    🌾 Direct Farm-to-Consumer Agricultural Platform
                 </span>
 
-                <h1 class="display-4 fw-bold">
-                    Farmers and Buyers,
+                <h1 class="display-4 fw-extrabold tracking-tight">
+                    Farmers & Buyers,
                     <span class="text-success">
                         Connected Directly
                     </span>
                 </h1>
 
-                <p class="lead mt-3">
-                    FarmFusion connects farmers and FPOs directly
-                    with consumers and bulk buyers.
+                <p class="lead text-muted mt-3 pe-lg-4">
+                    FarmFusion cuts out unnecessary middlemen, giving farmers up to <strong>40% higher returns</strong> while delivering fresh, certified agricultural produce directly to households, restaurants, and bulk buyers.
                 </p>
 
-                <p>
-                    Get better prices, reduce intermediaries,
-                    access market prices and use AI-based
-                    demand prediction.
-                </p>
-
-                <a href="{% url 'marketplace' %}"
-                   class="btn btn-success btn-lg">
-                    Explore Marketplace
-                </a>
-
-                <a href="{% url 'register' %}"
-                   class="btn btn-outline-success btn-lg ms-2">
-                    Join FarmFusion
-                </a>
-
-            </div>
-
-            <div class="col-lg-5 mt-4">
-
-                <div class="feature-box">
-
-                    <h3>Why FarmFusion?</h3>
-
-                    <p>💰 Better prices for farmers</p>
-
-                    <p>🛒 Direct buying from farmers</p>
-
-                    <p>📦 Logistics support</p>
-
-                    <p>📊 Market price information</p>
-
-                    <p>🤖 AI demand prediction</p>
-
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                    <a href="{% url 'marketplace' %}" class="btn btn-success btn-lg px-4 py-3 shadow-sm">
+                        🛒 Explore Marketplace
+                    </a>
+                    {% if not user.is_authenticated %}
+                    <a href="{% url 'register' %}" class="btn btn-outline-success btn-lg px-4 py-3">
+                        🌱 Join as Farmer or Buyer
+                    </a>
+                    {% else %}
+                        {% if user.profile.role == 'FARMER' %}
+                        <a href="{% url 'farmer_dashboard' %}" class="btn btn-outline-success btn-lg px-4 py-3">
+                            👨‍🌾 Go to Farmer Dashboard
+                        </a>
+                        {% else %}
+                        <a href="{% url 'buyer_dashboard' %}" class="btn btn-outline-success btn-lg px-4 py-3">
+                            📦 Buyer Dashboard
+                        </a>
+                        {% endif %}
+                    {% endif %}
                 </div>
 
+                <div class="row mt-5 pt-3 g-3 border-top">
+                    <div class="col-4">
+                        <h4 class="fw-bold text-success mb-0">100%</h4>
+                        <small class="text-muted">Direct From Farms</small>
+                    </div>
+                    <div class="col-4">
+                        <h4 class="fw-bold text-success mb-0">0%</h4>
+                        <small class="text-muted">Middleman Cut</small>
+                    </div>
+                    <div class="col-4">
+                        <h4 class="fw-bold text-success mb-0">AI-Driven</h4>
+                        <small class="text-muted">Demand & Pricing</small>
+                    </div>
+                </div>
             </div>
 
+            <div class="col-lg-5">
+                <div class="feature-box">
+                    <h3 class="fw-bold">Why FarmFusion?</h3>
+                    <p class="mb-3">
+                        <span class="fs-4 me-2">💰</span>
+                        <span><strong>Fair Prices:</strong> Higher margins for producers, wholesale rates for consumers</span>
+                    </p>
+                    <p class="mb-3">
+                        <span class="fs-4 me-2">🛒</span>
+                        <span><strong>Direct Sourcing:</strong> 100% genuine farm produce with full traceability</span>
+                    </p>
+                    <p class="mb-3">
+                        <span class="fs-4 me-2">🚚</span>
+                        <span><strong>Cold Logistics:</strong> Farm gate to doorstep fresh dispatch within 24h</span>
+                    </p>
+                    <p class="mb-3">
+                        <span class="fs-4 me-2">📊</span>
+                        <span><strong>Real-time Mandi Benchmarks:</strong> Live updates on agricultural crop prices</span>
+                    </p>
+                    <p class="mb-0">
+                        <span class="fs-4 me-2">🤖</span>
+                        <span><strong>AI Demand Forecast:</strong> Machine learning forecasts for optimal harvest harvest timing</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Value Pillars Section -->
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <h2 class="fw-bold">How FarmFusion Empowers Agriculture</h2>
+            <p class="text-muted">Built from the ground up to modernize India's agricultural supply chain.</p>
         </div>
 
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stat-card text-center p-4">
+                    <div class="fs-1 mb-3">👨‍🌾</div>
+                    <h4 class="fw-bold">For Farmers & FPOs</h4>
+                    <p class="text-muted">List your harvest in seconds, reach thousands of buyers directly, receive AI market price advisory, and track incoming purchase orders.</p>
+                    <a href="{% url 'register' %}" class="text-success fw-semibold text-decoration-none">Start Selling Produce →</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center p-4">
+                    <div class="fs-1 mb-3">🥦</div>
+                    <h4 class="fw-bold">For Buyers & Retailers</h4>
+                    <p class="text-muted">Purchase farm-fresh vegetables, seasonal fruits, organic grains, and dairy straight from verified local farmers with doorstep delivery.</p>
+                    <a href="{% url 'marketplace' %}" class="text-success fw-semibold text-decoration-none">Shop Fresh Produce →</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center p-4">
+                    <div class="fs-1 mb-3">🤖</div>
+                    <h4 class="fw-bold">AI Demand Intelligence</h4>
+                    <p class="text-muted">Our predictive ML engine calculates seasonal price elasticity, demand spikes, and mandi trends to protect farmers against distress selling.</p>
+                    <a href="{% url 'market_prices' %}" class="text-success fw-semibold text-decoration-none">View Market Benchmarks →</a>
+                </div>
+            </div>
+        </div>
     </div>
-
 </section>
 
 {% endblock %}

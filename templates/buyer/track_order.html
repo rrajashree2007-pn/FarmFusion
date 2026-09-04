@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}
+Track Order #{{ order.id }} - FarmFusion Logistics
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>🚚 Direct Farm Logistics Tracking</h2>
+            <p class="text-muted mb-0">Live cold-chain tracking from farm gate to consumer doorstep</p>
+        </div>
+        <a href="{% url 'buyer_orders' %}" class="btn btn-outline-success">
+            ← Back to Orders
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Tracking Status -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap pb-3 border-bottom mb-4">
+                    <div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6 rounded-pill">
+                            Tracking ID: {{ order.tracking_number }}
+                        </span>
+                        <h4 class="mt-2 mb-1">Status: <span class="text-success">{{ order.get_status_display }}</span></h4>
+                        <small class="text-muted">Order Placed on: {{ order.created_at|date:"M d, Y h:i A" }}</small>
+                    </div>
+                    <div class="text-end mt-2 mt-sm-0">
+                        <span class="badge bg-success fs-6 px-3 py-2">
+                            {% if order.status == 'DELIVERED' %}
+                                Delivered
+                            {% elif order.status == 'SHIPPED' %}
+                                Estimated Delivery: Today (Cold Transit)
+                            {% else %}
+                                Estimated Delivery: 24-48 Hours
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Timeline / Stepper -->
+                <div class="tracking-timeline">
+                    {% for stage in stages %}
+                    <div class="timeline-step {% if stage.status == 'completed' %}completed{% elif stage.status == 'active' %}active{% else %}pending{% endif %}">
+                        <div class="timeline-icon">
+                            {{ stage.icon }}
+                        </div>
+                        <div class="timeline-content">
+                            <h5 class="mb-1">{{ stage.title }}</h5>
+                            <p class="text-muted mb-0">{{ stage.desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Route and Driver Info Card -->
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h5 class="fw-bold mb-3">📍 Logistics & Farm Route</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3">
+                            <small class="text-muted d-block">Origin (Direct Farm Hub)</small>
+                            <strong>{{ order.product.farmer.farm_name|default:order.product.farmer.farmer_name }}</strong>
+                            <p class="mb-0 text-muted small">{{ order.product.farmer.farm_location }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3">
+                            <small class="text-muted d-block">Destination (Delivery Address)</small>
+                            <strong>{{ order.buyer.get_full_name|default:order.buyer.username }}</strong>
+                            <p class="mb-0 text-muted small">{{ order.shipping_address|default:"Standard Delivery Address" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4 sticky-top" style="top: 20px;">
+                <h5 class="fw-bold border-bottom pb-3 mb-3">Order Details</h5>
+                
+                <div class="d-flex align-items-center mb-3">
+                    {% if order.product.image %}
+                    <img src="{{ order.product.image }}" class="rounded-3 me-3" style="width: 70px; height: 70px; object-fit: cover;" alt="{{ order.product.name }}">
+                    {% else %}
+                    <div class="rounded-3 me-3 bg-success bg-opacity-10 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; font-size: 2rem;">
+                        🌾
+                    </div>
+                    {% endif %}
+                    <div>
+                        <h6 class="mb-1 fw-bold">{{ order.product.name }}</h6>
+                        <span class="badge bg-light text-dark border">{{ order.product.category }}</span>
+                    </div>
+                </div>
+
+                <ul class="list-unstyled text-muted small mb-4">
+                    <li class="d-flex justify-content-between py-1">
+                        <span>Quantity:</span>
+                        <strong class="text-dark">{{ order.quantity }} {{ order.product.unit }}</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-1">
+                        <span>Rate:</span>
+                        <strong class="text-dark">₹{{ order.unit_price }} / {{ order.product.unit }}</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-1">
+                        <span>Direct Farm Price:</span>
+                        <strong class="text-dark">₹{{ order.total_price }}</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-1">
+                        <span>Intermediary Margin:</span>
+                        <strong class="text-success">₹0.00 (Saved!)</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-1 border-top pt-2 mt-2 fs-6">
+                        <span class="text-dark fw-bold">Total Paid:</span>
+                        <strong class="text-success fw-bold">₹{{ order.total_price }}</strong>
+                    </li>
+                </ul>
+
+                <div class="alert alert-success d-flex align-items-center mb-0" role="alert">
+                    <span class="fs-4 me-2">🌱</span>
+                    <small>100% direct farm fresh guarantee. Cold-chain logistics powered by FarmFusion.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
