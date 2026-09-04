@@ -34,9 +34,5 @@ class Order(models.Model):
             self.tracking_number = f"FF-{uuid.uuid4().hex[:8].upper()}"
         super().save(*args, **kwargs)
 
-    @property
-    def STATUS_CHOICES(self):
-        return Order.STATUS_CHOICES
-
     def __str__(self):
         return f"Order #{self.id} - {self.product.name} ({self.buyer.username})"

@@ -126,3 +126,30 @@ class FarmFusionComprehensiveTests(TestCase):
         recs = get_seasonal_recommendations()
         self.assertIn('season', recs)
         self.assertTrue(len(recs['top_crops']) > 0)
+
+    def test_farmer_orders_view_and_status_update(self):
+        # Create an order
+        order = Order.objects.create(
+            buyer=self.buyer_user,
+            product=self.product,
+            quantity=Decimal('2.00'),
+            unit_price=self.product.price,
+            total_price=Decimal('80.00'),
+            status='PENDING'
+        )
+
+        self.client.login(username='testfarmer', password='password123')
+        response = self.client.get('/farmer/orders/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Farmer Orders')
+        self.assertContains(response, 'Fresh Organic Wheat')
+
+        # Status update POST
+        post_res = self.client.post('/farmer/orders/', {
+            'order_id': order.id,
+            'status': 'CONFIRMED'
+        }, follow=True)
+        self.assertEqual(post_res.status_code, 200)
+        
+        order.refresh_from_db()
+        self.assertEqual(order.status, 'CONFIRMED')
